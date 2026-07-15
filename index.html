@@ -23,6 +23,8 @@
             .page-container {
               box-shadow: none !important;
               margin: 0 !important;
+              width: 794px !important;
+              max-width: 794px !important;
             }
             input,
             textarea {
@@ -41,6 +43,55 @@
           a:hover {
             color: #a0601e;
           }
+
+          /* Responsive Styles */
+          @media screen and (max-width: 768px) {
+            .page-container {
+              width: 100% !important;
+              margin: 0 !important;
+            }
+            .px-responsive {
+              padding-left: 20px !important;
+              padding-right: 20px !important;
+            }
+            .header-section {
+              flex-direction: column;
+              align-items: flex-start !important;
+              gap: 16px;
+            }
+            .header-section > div:last-child {
+              text-align: left !important;
+            }
+            .title-section {
+              flex-direction: column;
+              align-items: flex-start !important;
+              gap: 16px;
+            }
+            .title-section > div:last-child {
+              align-items: flex-start !important;
+            }
+            .details-grid {
+              grid-template-columns: 1fr !important;
+            }
+            .table-container {
+              overflow-x: auto;
+            }
+            .table-inner {
+              min-width: 600px;
+            }
+            .toolbar {
+              flex-wrap: wrap;
+              justify-content: center;
+            }
+            .footer-section {
+              flex-direction: column;
+              align-items: flex-start !important;
+              gap: 16px;
+            }
+            .footer-section > div:last-child {
+              text-align: left !important;
+            }
+          }
         </style>
       </helmet>
 
@@ -56,7 +107,7 @@
       >
         <!-- Toolbar -->
         <div
-          class="no-print"
+          class="no-print toolbar"
           style="
             display: flex;
             gap: 12px;
@@ -147,8 +198,8 @@
         <div
           class="page-container"
           style="
-            width: 794px;
-
+            width: 100%;
+            max-width: 794px;
             background: white;
             box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
             display: flex;
@@ -167,6 +218,7 @@
 
           <!-- Logo & Company Header -->
           <div
+            class="header-section px-responsive"
             style="
               padding: 32px 40px 24px;
               display: flex;
@@ -211,6 +263,7 @@
 
           <!-- Quotation Title & Reference -->
           <div
+            class="title-section px-responsive"
             style="
               padding: 20px 40px;
               display: flex;
@@ -311,6 +364,7 @@
 
           <!-- Customer & Move Details -->
           <div
+            class="details-grid px-responsive"
             style="
               padding: 0 40px 20px;
               display: grid;
@@ -532,6 +586,7 @@
 
           <!-- Quote From -->
           <div
+            class="px-responsive"
             style="
               padding: 0 40px 16px;
               display: flex;
@@ -546,7 +601,8 @@
           </div>
 
           <!-- Pricing Table -->
-          <div style="padding: 0 40px; flex: 1">
+          <div class="px-responsive table-container" style="padding: 0 40px; flex: 1">
+            <div class="table-inner">
             <!-- Table Header -->
             <div
               style="
@@ -751,12 +807,14 @@
               </div>
               <div></div>
             </div>
+            </div>
           </div>
 
           <!-- Notes -->
 
           <!-- Footer -->
           <div
+            class="footer-section px-responsive"
             style="
               margin-top: 60px;
               border-top: 2px solid #f0ece6;
