@@ -1,0 +1,917 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          @media print {
+            body {
+              background: white !important;
+            }
+            .no-print {
+              display: none !important;
+            }
+            .page-container {
+              box-shadow: none !important;
+              margin: 0 !important;
+            }
+            input,
+            textarea {
+              border: none !important;
+              background: none !important;
+              outline: none !important;
+            }
+            input::placeholder,
+            textarea::placeholder {
+              color: transparent !important;
+            }
+          }
+          a {
+            color: #c4782a;
+          }
+          a:hover {
+            color: #a0601e;
+          }
+        </style>
+      </helmet>
+
+      <div
+        style="
+          background: #f3f0eb;
+          padding: 32px 16px;
+          font-family: &quot;IBM Plex Sans&quot;, system-ui, sans-serif;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        "
+      >
+        <!-- Toolbar -->
+        <div
+          class="no-print"
+          style="
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: center;
+          "
+        >
+          <button
+            onClick="{{ addRow }}"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              padding: 8px 18px;
+              background: #c4782a;
+              color: white;
+              border: none;
+              border-radius: 6px;
+              font:
+                500 13px/1 &quot;IBM Plex Sans&quot;,
+                sans-serif;
+              cursor: pointer;
+            "
+            style-hover="background:#A0601E"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path
+                d="M7 1v12M1 7h12"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+            Add Row
+          </button>
+          <button
+            onClick="{{ printQuote }}"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              padding: 8px 18px;
+              background: #1a1a1a;
+              color: white;
+              border: none;
+              border-radius: 6px;
+              font:
+                500 13px/1 &quot;IBM Plex Sans&quot;,
+                sans-serif;
+              cursor: pointer;
+            "
+            style-hover="background:#333"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path
+                d="M3.5 5V1.5h7V5M3.5 10.5H2a.5.5 0 01-.5-.5V6a.5.5 0 01.5-.5h10a.5.5 0 01.5.5v4a.5.5 0 01-.5.5h-1.5m-7 0h7v2.5h-7v-2.5z"
+                stroke="white"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            Print / PDF
+          </button>
+          <button
+            onClick="{{ resetForm }}"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 6px;
+              padding: 8px 18px;
+              background: white;
+              color: #666;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+              font:
+                500 13px/1 &quot;IBM Plex Sans&quot;,
+                sans-serif;
+              cursor: pointer;
+            "
+            style-hover="background:#f5f5f5"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Page -->
+        <div
+          class="page-container"
+          style="
+            width: 794px;
+
+            background: white;
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+          "
+        >
+          <!-- Header bar -->
+          <div
+            style="
+              background: linear-gradient(135deg, #c4782a 0%, #d4941c 100%);
+              padding: 0 40px;
+              height: 8px;
+            "
+          ></div>
+
+          <!-- Logo & Company Header -->
+          <div
+            style="
+              padding: 32px 40px 24px;
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              border-bottom: 2px solid #f0ece6;
+            "
+          >
+            <div style="display: flex; align-items: center; gap: 20px">
+              <img
+                src="uploads/company_logo-1784104300528.png"
+                style="height: 60px; object-fit: contain"
+                alt="Company Logo"
+              />
+            </div>
+            <div style="text-align: right">
+              <div
+                style="
+                  font-family:
+                    &quot;IBM Plex Sans Arabic&quot;, &quot;IBM Plex Sans&quot;,
+                    sans-serif;
+                  font-size: 18px;
+                  font-weight: 700;
+                  color: #c4782a;
+                  direction: rtl;
+                "
+              >
+                الوابل الذهبي للنقليات ذ م م
+              </div>
+              <div
+                style="
+                  font-size: 11px;
+                  color: #888;
+                  margin-top: 4px;
+                  letter-spacing: 0.5px;
+                "
+              >
+                TRANSPORT &amp; MOVING SERVICES
+              </div>
+            </div>
+          </div>
+
+          <!-- Quotation Title & Reference -->
+          <div
+            style="
+              padding: 20px 40px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <h1
+                style="
+                  margin: 0;
+                  font-size: 26px;
+                  font-weight: 700;
+                  color: #1a1a1a;
+                  letter-spacing: -0.5px;
+                "
+              >
+                QUOTATION
+              </h1>
+              <div
+                style="
+                  font-size: 11px;
+                  color: #999;
+                  margin-top: 2px;
+                  text-transform: uppercase;
+                  letter-spacing: 1px;
+                "
+              >
+                FOR MOVING SERVICE
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                align-items: flex-end;
+              "
+            >
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #888;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                  "
+                  >Quote #</span
+                >
+                <input
+                  ref="{{ quoteNumRef }}"
+                  style="
+                    width: 120px;
+                    padding: 5px 10px;
+                    border: 1px solid #e0dcd6;
+                    border-radius: 4px;
+                    font:
+                      600 14px/1 &quot;IBM Plex Sans&quot;,
+                      sans-serif;
+                    color: #c4782a;
+                    text-align: right;
+                    outline: none;
+                    background: #fdfcfa;
+                  "
+                  placeholder="AWB-0001"
+                />
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #888;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                  "
+                  >Date</span
+                >
+                <input
+                  ref="{{ dateRef }}"
+                  type="date"
+                  style="
+                    width: 120px;
+                    padding: 5px 10px;
+                    border: 1px solid #e0dcd6;
+                    border-radius: 4px;
+                    font:
+                      13px/1 &quot;IBM Plex Sans&quot;,
+                      sans-serif;
+                    color: #333;
+                    text-align: right;
+                    outline: none;
+                    background: #fdfcfa;
+                  "
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer & Move Details -->
+          <div
+            style="
+              padding: 0 40px 20px;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 20px;
+            "
+          >
+            <!-- Customer Info -->
+            <div
+              style="
+                background: #fdfcfa;
+                border: 1px solid #f0ece6;
+                border-radius: 8px;
+                padding: 16px 18px;
+              "
+            >
+              <div
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  color: #c4782a;
+                  text-transform: uppercase;
+                  letter-spacing: 1.5px;
+                  margin-bottom: 12px;
+                "
+              >
+                Customer Details
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <label
+                    style="
+                      font-size: 11px;
+                      color: #888;
+                      width: 80px;
+                      flex-shrink: 0;
+                    "
+                    >Name</label
+                  >
+                  <input
+                    ref="{{ custNameRef }}"
+                    style="
+                      flex: 1;
+                      padding: 5px 8px;
+                      border: 1px solid #e8e4de;
+                      border-radius: 4px;
+                      font:
+                        13px/1.4 &quot;IBM Plex Sans&quot;,
+                        sans-serif;
+                      color: #333;
+                      outline: none;
+                      background: white;
+                    "
+                    placeholder="Customer name"
+                  />
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <label
+                    style="
+                      font-size: 11px;
+                      color: #888;
+                      width: 80px;
+                      flex-shrink: 0;
+                    "
+                    >Phone</label
+                  >
+                  <input
+                    ref="{{ custPhoneRef }}"
+                    style="
+                      flex: 1;
+                      padding: 5px 8px;
+                      border: 1px solid #e8e4de;
+                      border-radius: 4px;
+                      font:
+                        13px/1.4 &quot;IBM Plex Sans&quot;,
+                        sans-serif;
+                      color: #333;
+                      outline: none;
+                      background: white;
+                    "
+                    placeholder="+971 XX XXX XXXX"
+                  />
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <label
+                    style="
+                      font-size: 11px;
+                      color: #888;
+                      width: 80px;
+                      flex-shrink: 0;
+                    "
+                    >Email</label
+                  >
+                  <input
+                    ref="{{ custEmailRef }}"
+                    style="
+                      flex: 1;
+                      padding: 5px 8px;
+                      border: 1px solid #e8e4de;
+                      border-radius: 4px;
+                      font:
+                        13px/1.4 &quot;IBM Plex Sans&quot;,
+                        sans-serif;
+                      color: #333;
+                      outline: none;
+                      background: white;
+                    "
+                    placeholder="email@example.com"
+                  />
+                </div>
+              </div>
+            </div>
+            <!-- Move Details -->
+            <div
+              style="
+                background: #fdfcfa;
+                border: 1px solid #f0ece6;
+                border-radius: 8px;
+                padding: 16px 18px;
+              "
+            >
+              <div
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  color: #c4782a;
+                  text-transform: uppercase;
+                  letter-spacing: 1.5px;
+                  margin-bottom: 12px;
+                "
+              >
+                Move Details
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <label
+                    style="
+                      font-size: 11px;
+                      color: #888;
+                      width: 80px;
+                      flex-shrink: 0;
+                    "
+                    >Moving From</label
+                  >
+                  <input
+                    ref="{{ moveFromRef }}"
+                    style="
+                      flex: 1;
+                      padding: 5px 8px;
+                      border: 1px solid #e8e4de;
+                      border-radius: 4px;
+                      font:
+                        13px/1.4 &quot;IBM Plex Sans&quot;,
+                        sans-serif;
+                      color: #333;
+                      outline: none;
+                      background: white;
+                    "
+                    placeholder="Origin address"
+                  />
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <label
+                    style="
+                      font-size: 11px;
+                      color: #888;
+                      width: 80px;
+                      flex-shrink: 0;
+                    "
+                    >Moving To</label
+                  >
+                  <input
+                    ref="{{ moveToRef }}"
+                    style="
+                      flex: 1;
+                      padding: 5px 8px;
+                      border: 1px solid #e8e4de;
+                      border-radius: 4px;
+                      font:
+                        13px/1.4 &quot;IBM Plex Sans&quot;,
+                        sans-serif;
+                      color: #333;
+                      outline: none;
+                      background: white;
+                    "
+                    placeholder="Destination address"
+                  />
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <label
+                    style="
+                      font-size: 11px;
+                      color: #888;
+                      width: 80px;
+                      flex-shrink: 0;
+                    "
+                    >Moving Date</label
+                  >
+                  <input
+                    ref="{{ moveDateRef }}"
+                    type="date"
+                    style="
+                      flex: 1;
+                      padding: 5px 8px;
+                      border: 1px solid #e8e4de;
+                      border-radius: 4px;
+                      font:
+                        13px/1.4 &quot;IBM Plex Sans&quot;,
+                        sans-serif;
+                      color: #333;
+                      outline: none;
+                      background: white;
+                    "
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quote From -->
+          <div
+            style="
+              padding: 0 40px 16px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            <span style="font-size: 11px; color: #888">Quote From:</span>
+            <span style="font-size: 13px; font-weight: 600; color: #333"
+              >ALWABIL AL DAHABI TRANSPORT LLC</span
+            >
+          </div>
+
+          <!-- Pricing Table -->
+          <div style="padding: 0 40px; flex: 1">
+            <!-- Table Header -->
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 50px 1fr 120px 120px 40px;
+                gap: 0;
+                background: #1a1a1a;
+                border-radius: 6px 6px 0 0;
+                padding: 10px 14px;
+                align-items: center;
+              "
+            >
+              <span
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  color: rgba(255, 255, 255, 0.9);
+                  text-transform: uppercase;
+                  letter-spacing: 1px;
+                "
+                >Qty</span
+              >
+              <span
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  color: rgba(255, 255, 255, 0.9);
+                  text-transform: uppercase;
+                  letter-spacing: 1px;
+                "
+                >Description</span
+              >
+              <span
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  color: rgba(255, 255, 255, 0.9);
+                  text-transform: uppercase;
+                  letter-spacing: 1px;
+                  text-align: right;
+                "
+                >Unit Price</span
+              >
+              <span
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  color: rgba(255, 255, 255, 0.9);
+                  text-transform: uppercase;
+                  letter-spacing: 1px;
+                  text-align: right;
+                "
+                >Line Total</span
+              >
+              <span></span>
+            </div>
+            <!-- Table Rows -->
+            <sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 50px 1fr 120px 120px 40px;
+                  gap: 0;
+                  padding: 8px 14px;
+                  align-items: center;
+                  border-bottom: 1px solid #f0ece6;
+                  border-left: 1px solid #f0ece6;
+                  border-right: 1px solid #f0ece6;
+                "
+              >
+                <input
+                  value="{{ row.qty }}"
+                  data-field="qty"
+                  data-index="{{ row.index }}"
+                  onChange="{{ onFieldChange }}"
+                  style="
+                    width: 36px;
+                    padding: 4px 6px;
+                    border: 1px solid #e8e4de;
+                    border-radius: 3px;
+                    font:
+                      13px/1 &quot;IBM Plex Sans&quot;,
+                      sans-serif;
+                    color: #333;
+                    text-align: center;
+                    outline: none;
+                    background: white;
+                  "
+                  placeholder="0"
+                />
+                <input
+                  value="{{ row.desc }}"
+                  data-field="desc"
+                  data-index="{{ row.index }}"
+                  onChange="{{ onFieldChange }}"
+                  style="
+                    width: 95%;
+                    padding: 4px 8px;
+                    border: 1px solid #e8e4de;
+                    border-radius: 3px;
+                    font:
+                      13px/1 &quot;IBM Plex Sans&quot;,
+                      sans-serif;
+                    color: #333;
+                    outline: none;
+                    background: white;
+                    margin-left: 6px;
+                  "
+                  placeholder="Service description"
+                />
+                <input
+                  value="{{ row.unitPrice }}"
+                  data-field="unitPrice"
+                  data-index="{{ row.index }}"
+                  onChange="{{ onFieldChange }}"
+                  style="
+                    width: 90px;
+                    padding: 4px 8px;
+                    border: 1px solid #e8e4de;
+                    border-radius: 3px;
+                    font:
+                      13px/1 &quot;IBM Plex Sans&quot;,
+                      sans-serif;
+                    color: #333;
+                    text-align: right;
+                    outline: none;
+                    background: white;
+                    margin-left: auto;
+                  "
+                  placeholder="0.00"
+                />
+                <div
+                  style="
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: #333;
+                    text-align: right;
+                    padding-right: 4px;
+                  "
+                >
+                  {{ row.lineTotal }}
+                </div>
+                <button
+                  class="no-print"
+                  onClick="{{ row.remove }}"
+                  style="
+                    width: 24px;
+                    height: 24px;
+                    border: none;
+                    background: none;
+                    cursor: pointer;
+                    color: #ccc;
+                    font-size: 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 4px;
+                    padding: 0;
+                  "
+                  style-hover="color:#e74c3c;background:#fef2f2"
+                >
+                  ×
+                </button>
+              </div>
+            </sc-for>
+
+            <!-- Sub Total -->
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 120px 120px 40px;
+                gap: 0;
+                padding: 12px 14px;
+                border: 2px solid #c4782a;
+                border-radius: 0 0 6px 6px;
+                background: #fdfcfa;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  font-size: 13px;
+                  font-weight: 700;
+                  color: #1a1a1a;
+                  text-align: right;
+                  padding-right: 12px;
+                "
+              >
+                Sub Total
+              </div>
+              <div></div>
+              <div
+                style="
+                  font-size: 16px;
+                  font-weight: 700;
+                  color: #c4782a;
+                  text-align: right;
+                  padding-right: 4px;
+                "
+              >
+                {{ subTotal }}
+              </div>
+              <div></div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+
+          <!-- Footer -->
+          <div
+            style="
+              margin-top: 60px;
+              border-top: 2px solid #f0ece6;
+              padding: 16px 40px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #1a1a1a">
+                ALWABIL AL DAHABI TRANSPORT LLC
+              </div>
+              <div style="font-size: 11px; color: #888; margin-top: 2px">
+                123 Transport St, Dubai, UAE
+              </div>
+              <div style="font-size: 11px; color: #888; margin-top: 1px">
+                +971 50 424 7780
+              </div>
+            </div>
+            <div style="text-align: right">
+              <a
+                href="https://www.alwabilmovers.com"
+                style="
+                  font-size: 11px;
+                  color: #c4782a;
+                  text-decoration: none;
+                  font-weight: 600;
+                "
+                >www.alwabilmovers.com</a
+              >
+              <div
+                style="
+                  font-family: &quot;IBM Plex Sans Arabic&quot;, sans-serif;
+                  font-size: 11px;
+                  color: #999;
+                  margin-top: 4px;
+                  direction: rtl;
+                "
+              >
+                الوابل الذهبي للنقليات ذ م م
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom bar -->
+          <div
+            style="
+              background: linear-gradient(135deg, #c4782a 0%, #d4941c 100%);
+              height: 6px;
+            "
+          ></div>
+        </div>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script>
+      class Component extends DCLogic {
+        state = {
+          rows: [
+            { qty: '', desc: '', unitPrice: '' },
+            { qty: '', desc: '', unitPrice: '' },
+            { qty: '', desc: '', unitPrice: '' },
+            { qty: '', desc: '', unitPrice: '' },
+            { qty: '', desc: '', unitPrice: '' },
+          ]
+        };
+
+        quoteNumRef = React.createRef();
+        dateRef = React.createRef();
+        custNameRef = React.createRef();
+        custPhoneRef = React.createRef();
+        custEmailRef = React.createRef();
+        moveFromRef = React.createRef();
+        moveToRef = React.createRef();
+        moveDateRef = React.createRef();
+        notesRef = React.createRef();
+
+        componentDidMount() {
+          if (this.dateRef.current) {
+            const today = new Date().toISOString().split('T')[0];
+            this.dateRef.current.value = today;
+          }
+        }
+
+        renderVals() {
+          const rows = this.state.rows.map((r, i) => {
+            const qty = parseFloat(r.qty) || 0;
+            const price = parseFloat(r.unitPrice) || 0;
+            const total = qty * price;
+            return {
+              ...r,
+              index: i,
+              lineTotal: total > 0 ? `AED ${total.toFixed(2)}` : '—',
+              remove: () => {
+                if (this.state.rows.length <= 1) return;
+                this.setState(s => ({ rows: s.rows.filter((_, idx) => idx !== i) }));
+              }
+            };
+          });
+
+          const subTotalNum = this.state.rows.reduce((sum, r) => {
+            const qty = parseFloat(r.qty) || 0;
+            const price = parseFloat(r.unitPrice) || 0;
+            return sum + qty * price;
+          }, 0);
+
+          return {
+            rows,
+            subTotal: subTotalNum > 0 ? `AED ${subTotalNum.toFixed(2)}` : 'AED 0.00',
+            quoteNumRef: this.quoteNumRef,
+            dateRef: this.dateRef,
+            custNameRef: this.custNameRef,
+            custPhoneRef: this.custPhoneRef,
+            custEmailRef: this.custEmailRef,
+            moveFromRef: this.moveFromRef,
+            moveToRef: this.moveToRef,
+            moveDateRef: this.moveDateRef,
+            notesRef: this.notesRef,
+            addRow: () => {
+              this.setState(s => ({ rows: [...s.rows, { qty: '', desc: '', unitPrice: '' }] }));
+            },
+            onFieldChange: (e) => {
+              const field = e.target.dataset.field;
+              const index = parseInt(e.target.dataset.index);
+              const value = e.target.value;
+              this.setState(s => {
+                const newRows = [...s.rows];
+                newRows[index] = { ...newRows[index], [field]: value };
+                return { rows: newRows };
+              });
+            },
+            printQuote: () => window.print(),
+            resetForm: () => {
+              this.setState({
+                rows: [
+                  { qty: '', desc: '', unitPrice: '' },
+                  { qty: '', desc: '', unitPrice: '' },
+                  { qty: '', desc: '', unitPrice: '' },
+                  { qty: '', desc: '', unitPrice: '' },
+                  { qty: '', desc: '', unitPrice: '' },
+                ]
+              });
+              [this.quoteNumRef, this.custNameRef, this.custPhoneRef, this.custEmailRef, this.moveFromRef, this.moveToRef, this.notesRef].forEach(ref => {
+                if (ref.current) ref.current.value = '';
+              });
+              if (this.dateRef.current) {
+                this.dateRef.current.value = new Date().toISOString().split('T')[0];
+              }
+              if (this.moveDateRef.current) {
+                this.moveDateRef.current.value = '';
+              }
+            }
+          };
+        }
+      }
+    </script>
+  </body>
+</html>
